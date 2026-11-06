@@ -24,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
             result -> {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
 
-                    Carte cartePrimita = (Carte) result.getData().getSerializableExtra("CHEIE_CARTE");
+                    Carte cartePrimita = (Carte) result.getData().getParcelableExtra("CHEIE_CARTE");
 
                     if (cartePrimita != null) {
                         listaCarti.add(cartePrimita);

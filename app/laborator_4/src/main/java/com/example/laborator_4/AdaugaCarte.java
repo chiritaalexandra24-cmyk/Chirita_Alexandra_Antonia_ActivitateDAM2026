@@ -6,33 +6,50 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Switch;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class AdaugaCarte extends AppCompatActivity {
+
+    private Carte carteDeModificat = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_adauga_carte);
 
         EditText etTitlu = findViewById(R.id.etTitlu);
         Switch switchDisponibilitate = findViewById(R.id.switchDisponibilitate);
         Button btnSalveaza = findViewById(R.id.btnSalveazaCarte);
 
+        Intent intentCurent = getIntent();
+        if (intentCurent.hasExtra("CARTE_EDITARE")) {
+            carteDeModificat = intentCurent.getParcelableExtra("CARTE_EDITARE");
+
+            if (carteDeModificat != null) {
+                etTitlu.setText(carteDeModificat.getTitlu());
+                switchDisponibilitate.setChecked(carteDeModificat.getEsteDisponibila());
+
+                btnSalveaza.setText("Modifică Cartea");
+            }
+        }
+
         btnSalveaza.setOnClickListener(v -> {
             String titluIntrodus = etTitlu.getText().toString();
             boolean esteDisponibila = switchDisponibilitate.isChecked();
 
+            Carte carteReturnata;
 
-            Carte carteNoua = new Carte(titluIntrodus, "Autor Necunoscut", 2024, esteDisponibila);
+            if (carteDeModificat != null) {
+                carteDeModificat.setTitlu(titluIntrodus);
+                carteDeModificat.setEsteDisponibila(esteDisponibila);
+
+                carteReturnata = carteDeModificat;
+            } else {
+                carteReturnata = new Carte(titluIntrodus, "Autor Necunoscut", 2024, esteDisponibila);
+            }
 
             Intent intentRetur = new Intent();
-            intentRetur.putExtra("CHEIE_CARTE", carteNoua);
+            intentRetur.putExtra("CHEIE_CARTE", carteReturnata);
 
             setResult(RESULT_OK, intentRetur);
             finish();

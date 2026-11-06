@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    >
+    <TextView
+        android:id="@+id/tvTitluCarte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Titlul cartii"
+        android:textSize="18sp"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        >
+
+    <TextView
+        android:id="@+id/tvAutor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Autor"
+        android:textSize="18sp"
+        />
+
+        <TextView
+            android:id="@+id/tvEsteDisponibila"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Este disponibila?"
+            android:textSize="18sp"
+            />
+        <TextView
+            android:id="@+id/tvAn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="An"
+            android:textSize="18sp"
+            />
+
+    </LinearLayout>
+
+</LinearLayout>
