@@ -14,8 +14,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+
+
 
     private ArrayList<Carte> listaCarti = new ArrayList<>();
 
@@ -57,6 +60,12 @@ public class MainActivity extends AppCompatActivity {
             Intent intentLista = new Intent(MainActivity.this, ListaCartiActivity.class);
             intentLista.putExtra("LISTA_CARTI", listaCarti);
             startActivity(intentLista);
+        });
+
+        Button btnLab8 = findViewById(R.id.btnDeschidelab8);
+        btnLab8.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ListaImaginiActivity.class);
+            startActivity(intent);
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
