@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "Aplicatie_sem_1_DAM"
 include(":app")
 include(":app:laborator_4")
+include(":app:laborator_9")
