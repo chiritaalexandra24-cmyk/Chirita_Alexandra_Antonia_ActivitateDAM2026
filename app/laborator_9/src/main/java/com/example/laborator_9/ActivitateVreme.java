@@ -25,7 +25,7 @@ import java.util.concurrent.Executors;
 
 public class ActivitateVreme extends AppCompatActivity {
 
-    private static final String API_KEY = "zpka_59f3e41d03f6452ea627c556ca01886b_a4ba76dc";
+    private static final String API_KEY = "PUNE_CHEIA";
     private EditText etOras;
     private Spinner spZile;
     private Button btnCauta;
