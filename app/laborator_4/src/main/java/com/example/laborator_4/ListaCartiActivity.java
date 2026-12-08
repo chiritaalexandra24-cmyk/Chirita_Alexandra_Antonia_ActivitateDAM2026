@@ -10,12 +10,14 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ListaCartiActivity extends AppCompatActivity {
 
     private ArrayList<Carte> listaPrimita;
     private CartiAdapter adapter;
     private int pozitieModificata = -1;
+    private CarteDAO carteDAO;
 
     private ActivityResultLauncher<Intent> launcherEditare = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -25,8 +27,8 @@ public class ListaCartiActivity extends AppCompatActivity {
 
                     if (carteModificata != null && pozitieModificata != -1) {
                         listaPrimita.set(pozitieModificata, carteModificata);
-                        adapter.notifyDataSetChanged(); // Dăm refresh la ListView
-                        Toast.makeText(this, "Carte modificată cu succes!", Toast.LENGTH_SHORT).show();
+                        adapter.notifyDataSetChanged();
+                        Toast.makeText(this, "carte modificata", Toast.LENGTH_SHORT).show();
                     }
                 }
             }
@@ -39,12 +41,18 @@ public class ListaCartiActivity extends AppCompatActivity {
 
         ListView listViewCarti = findViewById(R.id.listViewCarti);
 
+        carteDAO = AppDatabase.getInstance(getApplicationContext()).carteDAO();
+
         if (getIntent().hasExtra("LISTA_CARTI")) {
             listaPrimita = getIntent().getParcelableArrayListExtra("LISTA_CARTI");
         }
-        if(listaPrimita == null) {
+        if (listaPrimita == null) {
             listaPrimita = new ArrayList<>();
         }
+
+        List<Carte> cartiDinDB = carteDAO.getAllCarti();
+        listaPrimita.clear();
+        listaPrimita.addAll(cartiDinDB);
 
         adapter = new CartiAdapter(listaPrimita, this, R.layout.adapter);
         listViewCarti.setAdapter(adapter);
@@ -59,9 +67,13 @@ public class ListaCartiActivity extends AppCompatActivity {
         });
 
         listViewCarti.setOnItemLongClickListener((parent, view, position, id) -> {
+            Carte carteDeSters = listaPrimita.get(position);
+
+            carteDAO.delete(carteDeSters);
+
             listaPrimita.remove(position);
             adapter.notifyDataSetChanged();
-            Toast.makeText(ListaCartiActivity.this, "Cartea a fost ștearsă!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(ListaCartiActivity.this, "Cartea a fost stearsa", Toast.LENGTH_SHORT).show();
             return true;
         });
     }

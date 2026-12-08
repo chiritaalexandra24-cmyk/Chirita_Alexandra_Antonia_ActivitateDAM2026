@@ -14,24 +14,27 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-
-
     private ArrayList<Carte> listaCarti = new ArrayList<>();
+    private CarteDAO carteDAO;
 
     private ActivityResultLauncher<Intent> launcher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-
-                    Carte cartePrimita = (Carte) result.getData().getParcelableExtra("CHEIE_CARTE");
+                    Carte cartePrimita = result.getData().getParcelableExtra("CHEIE_CARTE");
 
                     if (cartePrimita != null) {
-                        listaCarti.add(cartePrimita);
-                        Toast.makeText(this, "Carte adăugată în listă!", Toast.LENGTH_SHORT).show();
+                        if (cartePrimita.getId() == 0 && !existaInDB(cartePrimita)) {
+                            carteDAO.insert(cartePrimita);
+                        }
+
+                        listaCarti.clear();
+                        listaCarti.addAll(carteDAO.getAllCarti());
+
+                        Toast.makeText(this, "Carte salvata in baza de date", Toast.LENGTH_SHORT).show();
                     }
                 }
             }
@@ -42,6 +45,18 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        carteDAO = AppDatabase.getInstance(getApplicationContext()).carteDAO();
+
+        listaCarti.clear();
+        listaCarti.addAll(carteDAO.getAllCarti());
+
+        Carte carteCautata = carteDAO.getCarteByTitlu("Ion");
+        if (carteCautata != null) {
+            Toast.makeText(this, "Gasita în db: " + carteCautata.getTitlu(), Toast.LENGTH_SHORT).show();
+        }
+
+        carteDAO.deleteCartiVechi(1900);
 
         Button btnDeschide = findViewById(R.id.btnDeschideAdaugare);
         btnDeschide.setOnClickListener(v -> {
@@ -73,5 +88,9 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    private boolean existaInDB(Carte carte) {
+        return carteDAO.getCarteByTitlu(carte.getTitlu()) != null;
     }
 }

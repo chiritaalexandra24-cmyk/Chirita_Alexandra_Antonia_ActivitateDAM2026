@@ -21,6 +21,8 @@ public class AdaugaCarte extends AppCompatActivity {
         Switch switchDisponibilitate = findViewById(R.id.switchDisponibilitate);
         Button btnSalveaza = findViewById(R.id.btnSalveazaCarte);
 
+        CarteDAO carteDAO = AppDatabase.getInstance(getApplicationContext()).carteDAO();
+
         Intent intentCurent = getIntent();
         if (intentCurent.hasExtra("CARTE_EDITARE")) {
             carteDeModificat = intentCurent.getParcelableExtra("CARTE_EDITARE");
@@ -43,9 +45,13 @@ public class AdaugaCarte extends AppCompatActivity {
                 carteDeModificat.setTitlu(titluIntrodus);
                 carteDeModificat.setEsteDisponibila(esteDisponibila);
 
+
                 carteReturnata = carteDeModificat;
+
+                carteDAO.update(carteReturnata);
             } else {
                 carteReturnata = new Carte(titluIntrodus, "Autor Necunoscut", 2024, esteDisponibila);
+                carteDAO.insert(carteReturnata);
             }
 
             Intent intentRetur = new Intent();
